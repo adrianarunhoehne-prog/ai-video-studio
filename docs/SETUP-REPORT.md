@@ -5,7 +5,7 @@ Ubuntu 24.04 · 4 CPU · 15 GB RAM · ~58 GB frei · Node 22.23 · npm 10.9 · P
 Nachinstalliert: SoX, espeak-ng, MediaInfo, ImageMagick, jq (apt) · Python-venv `/opt/studio-venv`: faster-whisper 1.2.1, piper-tts, librosa.
 
 ## Cloud-Umgebung
-Eigene Umgebung **`ai-video-studio`** (persönlich): Hugging-Face-Hosts erlaubt, Setup-Skript `bash scripts/setup.sh` läuft bei jeder neuen Sitzung automatisch (Setup-Skript erst mit der nächsten frischen Sitzung bewiesen).
+Eigene Umgebung **`ai-video-studio`** (persönlich): Hugging-Face-Hosts erlaubt, Setup-Skript (`if [ -f ai-video-studio/scripts/setup.sh ]; then (cd ai-video-studio && bash scripts/setup.sh) || echo non-fatal; fi`) läuft bei jeder neuen Sitzung automatisch. Frischer Start verifiziert; die Installation selbst greift, sobald das Repo auf GitHub liegt.
 
 ## Netzwerk
 | Host | Status | Folge |
