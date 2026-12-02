@@ -14,6 +14,9 @@ description: Analyze gameplay or source footage (PS5 captures, screen recordings
 4. **Logbuch schreiben** in `analysis.md` unter "Schnittideen": Timecode · Inhalt · Nutzung (Hook / B-Roll / Payoff) · Crop-Empfehlung (`fit: blurFill` vs. `cover` + `focusX`).
 
 ## Worauf achten
+- **Foto-/Selfie-Modus-Aufnahmen:** nur der mittlere Ausschnitt ist Bild (Rest Unschärfe + Menü) → mit `cropdetect`/Vollbild-Frame die exakte Box bestimmen.
+- Erst grob (2 fps Kontaktabzug), dann Schlüsselstellen mit 6–20 fps aus dem 60-fps-Original; Ereignisprotokoll mit Zeiten in `analysis.md`.
+- Behauptung je Szene gegen das Bild prüfen (z. B. zeigt ein Abschnitt wirklich das Hinfallen?).
 - **Hook-Kandidaten**: lauteste Sekunden (Explosion, Crash), starke Szenenwechsel, ungewöhnliche Perspektiven.
 - **9:16-Tauglichkeit**: Ist das Wichtige mittig? Sonst `focusX` setzen oder `blurFill` nutzen.
 - **HUD/UI des Spiels**: Minimap/Spieler-Namen ggf. per Crop vermeiden.

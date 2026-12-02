@@ -14,6 +14,10 @@ description: Build futuristic motion graphics in Remotion – animated backgroun
 | `LightSweep` / `Particles` | anamorpher Lichtstreif für Reveals; Staub/Bokeh in Tiefe |
 | `FilmGrain` / `Vignette` / `Letterbox` / `ChromaticAberration` | Film-Look |
 | `Collage` | siehe Skill `animated-collage` |
+| `TrackerBox` | HUD-Hervorhebung mit Keyframes (Frame-px) + Label – nur echte Ereignisse markieren |
+| `ImpactFrame` | übertriebener Treffer: Blitz, Speed-Lines, Shake |
+| `SplitScreen` | zwei Panels mit schrägem, leuchtendem Trenner |
+| `Polaroid` / `ShutterFlash` | Sofortbild mit Entwicklungs-Effekt; Kamera-Blitz |
 
 ## Regeln
 - Alles frame-basiert (`useCurrentFrame`), nie CSS-Animationen/`setTimeout` – sonst flackert der Render.

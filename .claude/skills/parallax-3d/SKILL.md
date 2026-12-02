@@ -17,6 +17,7 @@ Mehrere Ebenen bewegen sich unterschiedlich stark: hinten wenig, vorne viel. `Pa
 ```
 
 ## Ebenen gewinnen (kostenlos)
+0. **Automatisch (empfohlen):** `python tools/segment.py still.png out` → `out.fg.png` (freigestellt), `out.bg.png` (Clean Plate), `out.mask.png`. BiRefNet-lite (MIT) via onnxruntime, ~25 s CPU. Darstellung: `src/camera/LayerSplit.tsx`.
 1. Standbild aus Gameplay: `ffmpeg -ss <t> -i clip.proxy.mp4 -frames:v 1 public/assets/images/<name>.png`
 2. Vordergrund freistellen: kostenlos mit `rembg` (pip, Modell via Hugging Face → nur in GitHub Actions oder Umgebung mit HF-Zugang) oder manuell per Maske (ImageMagick).
 3. Hintergrund-Loch füllen: Ebene leicht vergrößern + weichzeichnen (`filter: blur(6px)`) – reicht bei kleinen Bewegungen.

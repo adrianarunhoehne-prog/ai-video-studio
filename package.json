@@ -20,6 +20,7 @@
     "@fontsource-variable/inter": "5.2.6",
     "@fontsource/anton": "5.2.6",
     "@fontsource/jetbrains-mono": "5.2.6",
+    "@fontsource/playfair-display": "5.2.8",
     "@remotion/bundler": "4.0.548",
     "@remotion/captions": "4.0.548",
     "@remotion/cli": "4.0.548",

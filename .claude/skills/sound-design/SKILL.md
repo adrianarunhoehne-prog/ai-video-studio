@@ -12,6 +12,8 @@ description: Professional sound design for shorts – music bed, SFX layering (w
 4. **Ambience** – Gameplay-Originalton (`muted: false`) leise darunter, wenn er Atmosphäre trägt.
 
 ## Kostenlose Quellen
+- **Eigene Musik-Stems + SFX:** `python tools/synth_audio.py public/audio` → `music/` (hook_pulse, lofi_chill, tension_meanwhile, lofi_reprise) und `sfx/` (shutter, record_scratch, whip, slowmo_down, punch_hit(_big), sparkle, riser_short, sub_drop, brand_sting). Deterministisch, lizenzfrei. Nicht hörbar prüfbar → mit `ebur128` und `showspectrumpic` objektiv kontrollieren.
+- Comedy-Kniff: Original-Spielton in Zeitlupe per `asetrate` (tiefer + langsamer).
 - Eigenes Starter-Kit: `bash scripts/generate-sfx.sh` → `public/audio/sfx/` (drone, whoosh, impact, tick, glitch – selbst erzeugt, lizenzfrei).
 - Musik: nur lizenzfreie/CC0-Quellen oder eigene; Lizenz in `public/audio/music/LICENSES.md` dokumentieren. Für TikTok/Reels ggf. Musik erst in der App hinzufügen (Plattform-Lizenzbibliothek).
 

@@ -31,4 +31,5 @@ export const TYPE = {
   display: '"Anton", "Impact", sans-serif',
   text: '"Inter Variable", "Inter", system-ui, sans-serif',
   mono: '"JetBrains Mono", ui-monospace, monospace',
+  serif: '"Playfair Display", Georgia, serif',
 } as const;

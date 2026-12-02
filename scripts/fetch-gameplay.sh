@@ -9,7 +9,15 @@ if [[ "${1:-}" == "--url" ]]; then
   NAME="${3:-$(basename "${2%%\?*}")}"; curl -fL --retry 3 -o "$DEST/$NAME" "$2"; echo "$DEST/$NAME"; exit 0
 fi
 TAG="${1:-gameplay}"
-gh release download "$TAG" --dir "$DEST" --skip-existing
+# REST only (gh release download uses GraphQL, which Claude Code sessions block).
+# The asset endpoint with Accept: octet-stream also works for private repositories.
+REPO="${GITHUB_REPOSITORY:-$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null || git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')}"
+gh api "repos/$REPO/releases/tags/$TAG" --jq '.assets[] | "\(.id)\t\(.name)"' | while IFS=$'\t' read -r ID NAME; do
+  SAFE=$(echo "$NAME" | tr ' ' '-')
+  if [[ -s "$DEST/$SAFE" ]]; then echo "exists: $SAFE"; continue; fi
+  echo "downloading $NAME → $DEST/$SAFE"
+  gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$ID" > "$DEST/$SAFE.part" && mv "$DEST/$SAFE.part" "$DEST/$SAFE"
+done
 ls -la "$DEST"
 # Normalize every new clip to an edit-friendly proxy (H.264, CFR 30fps, ≤1080p tall side 1920).
 for f in "$DEST"/*; do

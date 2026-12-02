@@ -10,6 +10,8 @@ description: Dynamic, cinematic typography – letter reveals, masked lines, bea
 - `MaskedLine` – Zeile per Wipe mit Akzentbalken (Kicker, Lower Third, Listenpunkte).
 - `WordPop` – Wörter landen auf vorgegebenen Frames (`at[]` aus Beat- oder Wort-Zeitstempeln), `highlight[]` färbt Schlüsselwörter.
 - `Captions` – Untertitel (Skill `auto-captions`).
+- `SlamText` – Wort kracht mit Overshoot, Shake und RGB-Split rein ("MEANWHILE…", "VS").
+- `ElegantLine` – Serif-Italic (Playfair, `TYPE.serif`), Buchstaben gleiten weich ein – Kontrast zu harten Display-Titeln.
 
 ## Schriften (offline, npm @fontsource)
 - `TYPE.display` = Anton (Headlines, IMMER Großbuchstaben)

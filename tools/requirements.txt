@@ -2,3 +2,5 @@
 faster-whisper==1.2.1   # transcription with word timestamps (MIT); models from Hugging Face
 piper-tts               # neural offline TTS (MIT); voices from Hugging Face (rhasspy/piper-voices)
 librosa
+onnxruntime
+pillow

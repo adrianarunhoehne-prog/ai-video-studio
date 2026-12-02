@@ -18,3 +18,10 @@
 - render.yml: Pipeline-Bericht `renders/<name>.pipeline.txt` (TTS-Engine, Untertitel-Methode, QC) wird mit ins Release geladen – Actions-Logs sind aus der Claude-Sandbox nicht lesbar.
 - Captions: Wortabstand bei hervorgehobenen langen Wörtern (margin 0.2em, scale 1.04).
 - Hinweis: Der erste Push eines neuen Branches löste den `paths`-Trigger nicht aus → Queue-Datei erneut ändern.
+
+## 2026-12-02 – GTA: MEANWHILE… Episode 001
+- Erste echte Episode aus eigenem Gameplay (Release `gameplay`, `meanwhile-001.mp4`): `MeanwhileEp001` (15 s, Loop).
+- Neue wiederverwendbare Bausteine: `camera/Reframe` (virtuelle Kamera mit Keyframes + Whip-Blur), `camera/LayerSplit` (Vorder-/Hintergrund-Trennung), `motion-graphics/TrackerBox`, `ImpactFrame`, `SplitScreen`, `Polaroid`, `ShutterFlash`, `typography/SlamText`, `ElegantLine`; Serie: `series/meanwhile/MeanwhileBrand` + `StoryTag`.
+- Neue Werkzeuge: `tools/segment.py` (Freistellung, BiRefNet-lite ONNX, MIT), `tools/synth_audio.py` (eigene Musik-Stems + SFX).
+- Schrift Playfair Display (OFL) als `TYPE.serif`.
+- Fixes: `fetch-gameplay.sh` nutzt REST statt `gh release download` (GraphQL ist in Claude-Sitzungen gesperrt); PNG-Stills ohne gAMA/cHRM (`mogrify -strip`), sonst rendert Chrome sie dunkler als Video-Frames; Loop-Ende per `<Freeze>` desselben Video-Frames.

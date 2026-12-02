@@ -39,3 +39,6 @@ tmp/
 *.key
 credentials*.json
 .claude/settings.local.json
+
+# Derived analysis thumbnails (regenerable)
+projects/*/analysis/*/thumbs/

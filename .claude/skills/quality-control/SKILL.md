@@ -15,6 +15,8 @@ Kontaktabzug erzeugen und mit Read ansehen:
 Checkliste: `quality-control/checklists/release-checklist.md`.
 
 ## 3. Kritische Fragen
+- **Loop:** erster vs. letzter Frame im Bildbereich vergleichen (`ssim` nach `gblur=sigma=3`, Helligkeit per ImageMagick `%[fx:mean]`).
+- Helligkeit Video vs. Standbild gleich? (PNG-gAMA-Falle, siehe CLAUDE.md)
 - Hook: Ist in Frame 0–90 ein starkes Bild + Text + Ton?
 - Safe Zones frei? Text lesbar auf dem Handy (≥ 60 px)?
 - Untertitel synchron, Namen korrekt geschrieben?

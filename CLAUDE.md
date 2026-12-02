@@ -30,12 +30,14 @@ bash scripts/render.sh TestCinematic renders/test.mp4   # Rendertest inkl. QC
 | `src/transitions/` | zoomThrough, whipPan + Remotion-Built-ins |
 | `src/templates/DocShort.tsx` | **Haupt-Vorlage**: datengetriebenes Doku-Short (Schema = Zod) |
 | `src/compositions/` | Einzel-Kompositionen (z. B. TestCinematic) |
+| `src/projects/<projekt>/` | Episoden mit eigener Dramaturgie (z. B. `gta6/MeanwhileEp001.tsx`) |
+| `src/series/<serie>/` | Serien-Identität (Branding, Tags) – z. B. `meanwhile/` |
 | `src/Root.tsx` | Registrierung aller Kompositionen |
-| `projects/<name>/` | Projekt: `brief.md`, `episodes/*.json` (+ `.vo.txt`, `.shotlist.md`), `CHANGELOG.md` |
+| `projects/<name>/` | Projekt: `brief.md`, `episodes/*.json` (+ `.vo.txt`, `.shotlist.md`), `episodes/<ep>/prepare.sh` (Schnittliste → Clips), `analysis/`, `CHANGELOG.md` |
 | `projects/_template/` | Vorlage für neue Projekte/Nischen |
 | `projects/_system/` | System-Tests (A/V-Test, Gameplay-Test) |
 | `public/` | Remotion-Static-Root: `assets/`, `gameplay/` (nicht im Git), `audio/sfx`, `audio/music`, `voiceover/`, `captions/` |
-| `tools/` | Python: `tts.py` (Piper/espeak), `transcribe.py` (Whisper), `script_captions.py`, `beats.py` |
+| `tools/` | Python: `tts.py` (Piper/espeak), `transcribe.py` (Whisper), `script_captions.py`, `beats.py`, `segment.py` (Freistellung), `synth_audio.py` (eigene Musik/SFX) |
 | `scripts/` | `render.sh`, `still.sh`, `qc.sh`, `fetch-gameplay.sh`, `prep-gameplay.sh`, `analyze-gameplay.sh`, `prepare-audio.sh`, `generate-sfx.sh`, `guard.sh`, `setup.sh` |
 | `renders/` | Ausgaben (nicht im Git) |
 | `quality-control/` | Checklisten, QC-Berichte |
@@ -56,6 +58,9 @@ auto-captions · rendering · quality-control
 - Git-Push erfordert installierte Claude GitHub App für das Repo.
 - Whisper: immer `--script <vo.txt>` (eigenes VO) bzw. `--vocab "Namen"` nutzen – roh verhört es Anglizismen ("Voiceover" → "Wojki Hova").
 - PyAV ≥16 bricht faster-whispers Decoder → transcribe.py dekodiert selbst per FFmpeg (nicht zurückbauen).
+- `gh release download` nutzt GraphQL → in Claude-Sitzungen gesperrt. Immer `scripts/fetch-gameplay.sh` (REST) verwenden.
+- PNG-Stills von FFmpeg enthalten gAMA 0.51 → Chrome rendert sie dunkler als Video. Immer `mogrify -strip` (siehe prepare.sh).
+- Gleiches Bild am Anfang/Ende (Loop) nie über zwei Pfade (Video vs. PNG) rendern → `<Freeze>` desselben Clips.
 - Kein GPU; 4 CPU-Kerne, ~15 GB RAM → ~20 s Renderzeit pro Videosekunde.
 
 ## Kreative Leitlinien (Kurzform)

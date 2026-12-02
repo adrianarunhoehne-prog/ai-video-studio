@@ -25,4 +25,5 @@
 ## Episoden
 | Datei | Status |
 |---|---|
-| `episodes/ep01-pilot.json` | Platzhalter-Struktur (wartet auf Gameplay + finales Skript) |
+| `episodes/ep01-pilot.json` | Platzhalter-Struktur (DocShort-Vorlage) |
+| `episodes/meanwhile-001/` → `MeanwhileEp001` | ✅ Serie **GTA: MEANWHILE…** Ep. 001 gerendert, QC PASS |
