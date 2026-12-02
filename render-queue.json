@@ -1,0 +1,14 @@
+{
+  "_doc": "Edit + push this file to render in GitHub Actions automatically. See docs/IPHONE-WORKFLOW.md.",
+  "jobs": [
+    {
+      "composition": "TestCinematic",
+      "output": "test-cinematic"
+    },
+    {
+      "composition": "AvTest",
+      "output": "av-test",
+      "props": "projects/_system/av-test.json"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "text": "Das",
+  "startMs": 0,
+  "endMs": 299,
+  "timestampMs": 149,
+  "confidence": 1
+ },
+ {
+  "text": " ist",
+  "startMs": 299,
+  "endMs": 597,
+  "timestampMs": 448,
+  "confidence": 1
+ },
+ {
+  "text": " der",
+  "startMs": 597,
+  "endMs": 896,
+  "timestampMs": 747,
+  "confidence": 1
+ },
+ {
+  "text": " Audio-Test",
+  "startMs": 896,
+  "endMs": 1593,
+  "timestampMs": 1244,
+  "confidence": 1
+ },
+ {
+  "text": " des",
+  "startMs": 1593,
+  "endMs": 1891,
+  "timestampMs": 1742,
+  "confidence": 1
+ },
+ {
+  "text": " AI",
+  "startMs": 1891,
+  "endMs": 2124,
+  "timestampMs": 2007,
+  "confidence": 1
+ },
+ {
+  "text": " Video",
+  "startMs": 2124,
+  "endMs": 2555,
+  "timestampMs": 2339,
+  "confidence": 1
+ },
+ {
+  "text": " Studios.",
+  "startMs": 2555,
+  "endMs": 3119,
+  "timestampMs": 2837,
+  "confidence": 1
+ },
+ {
+  "text": " Voiceover,",
+  "startMs": 3239,
+  "endMs": 3938,
+  "timestampMs": 3589,
+  "confidence": 1
+ },
+ {
+  "text": " Sounddesign",
+  "startMs": 3938,
+  "endMs": 4771,
+  "timestampMs": 4355,
+  "confidence": 1
+ },
+ {
+  "text": " und",
+  "startMs": 4771,
+  "endMs": 5071,
+  "timestampMs": 4921,
+  "confidence": 1
+ },
+ {
+  "text": " Untertitel",
+  "startMs": 5071,
+  "endMs": 5837,
+  "timestampMs": 5454,
+  "confidence": 1
+ },
+ {
+  "text": " laufen",
+  "startMs": 5837,
+  "endMs": 6336,
+  "timestampMs": 6086,
+  "confidence": 1
+ },
+ {
+  "text": " synchron.",
+  "startMs": 6336,
+  "endMs": 6969,
+  "timestampMs": 6653,
+  "confidence": 1
+ }
+]

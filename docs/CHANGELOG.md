@@ -1,0 +1,13 @@
+# Changelog – AI Video Studio
+
+## 2026-12-02 – Ersteinrichtung
+- Remotion 4.0.548, React 19.2, TypeScript 5.9, Zod 4; Schriften offline via @fontsource (Anton, Inter, JetBrains Mono).
+- Bausteine: Kamera (CameraRig, Parallax), Motion Graphics (GradientField, PerspectiveGrid, HUD, LightSweep, Particles, FilmLook, Collage), Typografie (KineticTitle, MaskedLine, WordPop, Captions), Übergänge (zoomThrough, whipPan + Built-ins).
+- Vorlage `DocShort` (datengetrieben, Zod-Schema) mit Szenentypen hook/gameplay/explainer/stat/beatWords/collage/outro; Gameplay-Modi `cover` (+focusX) und `blurFill`.
+- Audio: SFX-Starterkit (SoX, selbst erzeugt), TTS (`tools/tts.py`: Piper/espeak), Untertitel (`tools/transcribe.py` Whisper, `tools/script_captions.py`), Beat-Erkennung (`tools/beats.py`), Loudness-Mastering −14 LUFS.
+- Skripte: render, still, qc, fetch/prep/analyze-gameplay, prepare-audio, guard, setup, check-setup.
+- GitHub Actions: `render.yml` (Queue/Manuell → Release `renders` + Artefakt), `guard.yml`.
+- 15 Skills unter `.claude/skills/`.
+- Getestet (lokal gerendert + QC PASS): TestCinematic (5 s), AvTest (7,5 s, VO+SFX+Captions), Gameplay-Stills mit simuliertem PS5-HEVC-60fps-Clip.
+- Fixes während des Tests: Pixelformat yuvj420p → yuv420p (`--color-space=bt709`), Untertitel-Wortabstände, Chromium-Pfad, Rendering mit allen Kernen.
+- Visuelle QC des Piloten fand + behob: abgeschnittene Umlaute in KineticTitle (Ä-Punkte), Jahreszahl mit Tausenderpunkt (Option `grouping`, Jahre automatisch ohne), zu greller LightSweep.

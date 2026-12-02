@@ -1,0 +1,137 @@
+# Cloud render pipeline – the iPhone-friendly way to produce videos.
+# Triggers:
+#   1) Manually: GitHub (Safari or app) → Actions → "Render video" → Run workflow
+#   2) Automatically: when render-queue.json changes on any branch (Claude edits it + pushes)
+# Output:
+#   - Release "renders" → direct MP4 links (tap → play → share → "Save Video")
+#   - Actions artifact (ZIP, 30 days) as backup
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID (e.g. TestCinematic, AvTest, Gta6Ep01)"
+        required: true
+        default: TestCinematic
+      props:
+        description: "Optional props JSON (e.g. projects/gta6/episodes/ep01-pilot.json)"
+        required: false
+        default: ""
+      output_name:
+        description: "Output file name without .mp4 (optional)"
+        required: false
+        default: ""
+      publish_release:
+        description: "Upload MP4 to the 'renders' release (direct iPhone download)"
+        type: boolean
+        default: true
+  push:
+    paths:
+      - render-queue.json
+
+permissions:
+  contents: write   # needed to upload to releases
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TTS_ENGINE: piper
+      WHISPER_MODEL: small
+      PIPER_VOICES: .cache/piper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: System packages (FFmpeg, SoX, fonts)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg sox libsox-fmt-mp3 espeak-ng jq fonts-noto-color-emoji
+
+      - name: Node dependencies + Remotion browser
+        run: |
+          npm ci
+          npx remotion browser ensure
+
+      - name: Cache AI models (Whisper / Piper)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            .cache/piper
+          key: models-${{ hashFiles('tools/requirements.txt') }}
+
+      - name: Python tools
+        run: pip install -r tools/requirements.txt
+
+      - name: Build job list
+        id: jobs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            jq -n --arg c "${{ inputs.composition }}" --arg p "${{ inputs.props }}" --arg o "${{ inputs.output_name }}" \
+              '[{composition:$c, props:($p|select(.!="")), output:($o|select(.!=""))}]' > /tmp/jobs.json
+          else
+            jq '.jobs' render-queue.json > /tmp/jobs.json
+          fi
+          cat /tmp/jobs.json
+
+      - name: Fetch gameplay from release "gameplay" (if any)
+        run: bash scripts/fetch-gameplay.sh || echo "no gameplay release – continuing"
+
+      - name: Prepare (voiceover via Piper, captions via Whisper) and render
+        run: |
+          mkdir -p renders
+          n=$(jq length /tmp/jobs.json)
+          for i in $(seq 0 $((n-1))); do
+            C=$(jq -r ".[$i].composition" /tmp/jobs.json)
+            P=$(jq -r ".[$i].props // empty" /tmp/jobs.json)
+            O=$(jq -r ".[$i].output // empty" /tmp/jobs.json)
+            [ -z "$O" ] && O="${C}-$(date +%Y%m%d-%H%M)"
+            EXTRA=()
+            if [ -n "$P" ]; then bash scripts/prepare-audio.sh "$P"; EXTRA=(--props="$P"); fi
+            bash scripts/render.sh "$C" "renders/$O.mp4" "${EXTRA[@]}"
+            bash scripts/qc.sh "renders/$O.mp4"
+          done
+          ls -la renders
+
+      - name: Upload artifact (ZIP backup, 30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders-${{ github.run_number }}
+          path: |
+            renders/*.mp4
+            quality-control/reports/*.txt
+            public/captions/*.srt
+          retention-days: 30
+
+      - name: Publish to release "renders" (direct MP4 download)
+        if: github.event_name == 'push' || inputs.publish_release
+        run: |
+          gh release view renders >/dev/null 2>&1 || \
+            gh release create renders --title "Renders" --notes "Fertige Videos. Auf dem iPhone: Datei antippen → abspielen → Teilen → Video sichern." --prerelease
+          gh release upload renders renders/*.mp4 --clobber
+          {
+            echo "## Fertige Videos"
+            for f in renders/*.mp4; do
+              b=$(basename "$f")
+              echo "- [$b](https://github.com/${{ github.repository }}/releases/download/renders/$b)"
+            done
+            echo; echo "### QC"; echo '```'; cat quality-control/reports/*.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

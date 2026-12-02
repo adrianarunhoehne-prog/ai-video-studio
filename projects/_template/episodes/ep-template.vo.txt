@@ -1,0 +1,10 @@
+# Eine Zeile = ein Satz. Leerzeile = kurze Pause. Zeilen mit # werden ignoriert.
+Hook-Satz mit konkretem, visuellem Versprechen.
+
+Kontext in einem Satz.
+Erster Beat.
+Zweiter Beat.
+Dritter Beat.
+
+Payoff.
+Folge für Teil zwei.

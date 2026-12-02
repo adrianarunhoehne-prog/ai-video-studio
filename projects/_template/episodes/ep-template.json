@@ -1,0 +1,14 @@
+{
+  "title": "GTA 6 – Pilot (Platzhalter bis Gameplay da ist)",
+  "accent": "#FF3D5A",
+  "transitionFrames": 16,
+  "scenes": [
+    {"type": "hook", "durationInFrames": 75, "kicker": "VICE CITY · 2026", "title": "DAS ÄNDERT", "accentLine": "ALLES", "camera": {"zoom": [1.0, 1.15], "rotate": [-1, 0.5], "shake": 3},
+     "sfx": [{"src": "audio/sfx/impact.wav", "at": 4, "volume": 0.8}]},
+    {"type": "gameplay", "durationInFrames": 75, "label": "Eigene PS5-Aufnahme", "hud": "GAMEPLAY", "transition": "zoomThrough",
+     "sfx": [{"src": "audio/sfx/whoosh.wav", "at": 0, "volume": 0.7}]},
+    {"type": "stat", "durationInFrames": 60, "value": 2026, "label": "Release-Jahr", "transition": "whipLeft"},
+    {"type": "explainer", "durationInFrames": 90, "title": "3 Details", "points": ["Neue Map", "Zwei Protagonisten", "Lebendigere Welt"], "transition": "slide"},
+    {"type": "outro", "durationInFrames": 60, "title": "FOLGEN", "cta": "Teil 2 kommt", "transition": "fade"}
+  ]
+}

@@ -8,7 +8,7 @@ Config.setCodec('h264');
 Config.setPixelFormat('yuv420p');
 Config.setCrf(18);
 Config.setOverwriteOutput(true);
-Config.setConcurrency(process.env.REMOTION_CONCURRENCY ? Number(process.env.REMOTION_CONCURRENCY) : null);
+Config.setConcurrency(process.env.REMOTION_CONCURRENCY ?? '100%');
 
 // In the Claude Code cloud container Remotion cannot download its own Chrome
 // (remotion.media is blocked), so we point it at the preinstalled headless shell.

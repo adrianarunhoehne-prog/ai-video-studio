@@ -1,0 +1,8 @@
+{
+  "title": "System Gameplay Test (simulierter PS5-Clip)",
+  "accent": "#FF3D5A",
+  "scenes": [
+    {"type": "gameplay", "durationInFrames": 60, "src": "gameplay/ps5-sim.proxy.mp4", "fit": "blurFill", "hud": "PS5 CAPTURE", "label": "16:9 → 9:16 Blur-Fill", "camera": {"zoom": [1.0, 1.06]}},
+    {"type": "gameplay", "durationInFrames": 60, "src": "gameplay/ps5-sim.proxy.mp4", "startFrom": 60, "fit": "cover", "focusX": 35, "label": "Cover-Crop", "transition": "whipLeft", "camera": {"zoom": [1.1, 1.0], "shake": 4}}
+  ]
+}

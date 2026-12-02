@@ -1,0 +1,9 @@
+# Keeps the repository clean: no big media files, no obvious secrets.
+name: Repo guard
+on: [push, pull_request]
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/guard.sh

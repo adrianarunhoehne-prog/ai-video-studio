@@ -1,0 +1,52 @@
+{
+  "title": "System A/V Test – Voiceover, SFX, Captions",
+  "accent": "#2DE2E6",
+  "voiceoverScript": "projects/_system/vo-test.txt",
+  "voiceover": "voiceover/vo-test.wav",
+  "music": "audio/sfx/drone.wav",
+  "musicVolume": 0.35,
+  "captionsFile": "captions/vo-test.json",
+  "transitionFrames": 16,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationInFrames": 110,
+      "kicker": "SYSTEM CHECK",
+      "title": "AUDIO",
+      "accentLine": "TEST",
+      "camera": {
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "shake": 2
+      },
+      "sfx": [
+        {
+          "src": "audio/sfx/impact.wav",
+          "at": 2,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "type": "gameplay",
+      "durationInFrames": 131,
+      "hud": "SYNC",
+      "label": "Voiceover + Captions",
+      "transition": "zoomThrough",
+      "sfx": [
+        {
+          "src": "audio/sfx/whoosh.wav",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "src": "audio/sfx/tick.wav",
+          "at": 20,
+          "volume": 0.5
+        }
+      ]
+    }
+  ]
+}
