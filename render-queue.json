@@ -11,5 +11,5 @@
       "props": "projects/_system/av-test.json"
     }
   ],
-  "_run": "2026-12-02 first cloud render test (TestCinematic + AvTest with Piper VO + Whisper captions)"
+  "_run": "2026-12-02 cloud render #2 (pipeline report + caption spacing)"
 }

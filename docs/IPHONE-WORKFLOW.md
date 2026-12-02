@@ -36,4 +36,5 @@ Die Clips landen **nicht** im Git-Verlauf (`public/gameplay/` ist ausgeschlossen
 - **Automatisch**: Claude trägt Jobs in `render-queue.json` ein und pusht → GitHub Actions rendert → Release „renders“.
 - **Manuell**: Safari → https://github.com/adrianarunhoehne-prog/ai-video-studio/actions → *Render video* → *Run workflow* → Composition (z. B. `Gta6Ep01`) und optional Props-Datei → *Run*.
   (Der manuelle Knopf erscheint erst, wenn der Workflow im Standard-Branch liegt.)
-- Dauer: ca. 2–6 min für 5–30 s Video (inkl. Installation). Die Run-Zusammenfassung enthält die Download-Links und den QC-Bericht.
+- Dauer: gemessen 4:50 min für zwei kurze Videos inkl. Installation, KI-Stimme und Untertiteln. Die Run-Zusammenfassung enthält die Download-Links und den QC-Bericht.
+- Zu jedem Video liegt im Release eine `…pipeline.txt` (welche Stimme, welche Untertitel-Methode, QC-Ergebnis).

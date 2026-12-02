@@ -14,3 +14,7 @@
 - Eigene Cloud-Umgebung `ai-video-studio` (HF-Zugang + Auto-Setup). Piper-TTS und Whisper lokal getestet.
 - transcribe.py: FFmpeg-Dekodierung (PyAV-19-Inkompatibilität), `--script`-Abgleich, `--vocab`, Bindestrich-Zusammenführung.
 - Umgebungs-Setup-Skript abgesichert (`if [ -f ai-video-studio/scripts/setup.sh ] … || echo non-fatal`), damit neue Sitzungen nie am Setup scheitern. Frischer Sitzungsstart in Umgebung `ai-video-studio` verifiziert.
+- Erster Push nach Installation der Claude GitHub App; erster erfolgreicher Cloud-Render (GitHub Actions) mit Release-Download.
+- render.yml: Pipeline-Bericht `renders/<name>.pipeline.txt` (TTS-Engine, Untertitel-Methode, QC) wird mit ins Release geladen – Actions-Logs sind aus der Claude-Sandbox nicht lesbar.
+- Captions: Wortabstand bei hervorgehobenen langen Wörtern (margin 0.2em, scale 1.04).
+- Hinweis: Der erste Push eines neuen Branches löste den `paths`-Trigger nicht aus → Queue-Datei erneut ändern.

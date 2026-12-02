@@ -8,9 +8,13 @@ SCRIPT=$(jq -r '.voiceoverScript // empty' "$J"); VO=$(jq -r '.voiceover // empt
 [[ -z "$SCRIPT" ]] && { echo "no voiceoverScript in $J – skipping audio prep"; exit 0; }
 [[ -z "$VO" ]] && { echo "voiceoverScript set but no 'voiceover' path"; exit 1; }
 BASE="public/${VO%.wav}"
+REPORT="${PIPELINE_REPORT:-/dev/null}"
 if [[ ! -f "public/$VO" ]]; then
-  $PY tools/tts.py "$SCRIPT" "$BASE" --engine "${TTS_ENGINE:-piper}" || { echo "Piper failed → espeak fallback"; $PY tools/tts.py "$SCRIPT" "$BASE" --engine espeak; }
-fi
+  if $PY tools/tts.py "$SCRIPT" "$BASE" --engine "${TTS_ENGINE:-piper}"; then echo "voiceover: ${TTS_ENGINE:-piper} OK" >> "$REPORT"
+  else echo "Piper failed → espeak fallback"; $PY tools/tts.py "$SCRIPT" "$BASE" --engine espeak; echo "voiceover: espeak FALLBACK" >> "$REPORT"; fi
+else echo "voiceover: existing file public/$VO" >> "$REPORT"; fi
+[[ -f "$BASE.segments.json" ]] && echo "voiceover engine (segments.json): $(jq -r .engine "$BASE.segments.json") $(jq -r .durationMs "$BASE.segments.json")ms" >> "$REPORT"
 if [[ -n "$CAP" ]]; then
-  $PY tools/transcribe.py "public/$VO" "public/$CAP" --lang "${LANG_CODE:-de}" --script "$SCRIPT" || { echo "Whisper failed → script timing captions"; $PY tools/script_captions.py "$BASE.segments.json" "public/$CAP"; }
+  if $PY tools/transcribe.py "public/$VO" "public/$CAP" --lang "${LANG_CODE:-de}" --script "$SCRIPT"; then echo "captions: whisper ${WHISPER_MODEL:-small} + script alignment OK ($(jq length "public/$CAP") words)" >> "$REPORT"
+  else echo "Whisper failed → script timing captions"; $PY tools/script_captions.py "$BASE.segments.json" "public/$CAP"; echo "captions: script-timing FALLBACK" >> "$REPORT"; fi
 fi

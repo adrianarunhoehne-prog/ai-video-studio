@@ -21,7 +21,7 @@ export const Captions: React.FC<{captions: Caption[]; combineMs?: number; y?: nu
           const active = ms >= t.fromMs && ms < t.toMs;
           // Explicit word gap: plain spaces collapse next to inline-blocks and get eaten by the stroke.
           return (
-            <span key={t.fromMs} style={{color: active ? COLORS.gold : COLORS.paper, display: 'inline-block', margin: '0 0.16em', transform: active ? 'scale(1.08)' : 'none'}}>
+            <span key={t.fromMs} style={{color: active ? COLORS.gold : COLORS.paper, display: 'inline-block', margin: '0 0.2em', transform: active ? 'scale(1.04)' : 'none'}}>
               {t.text.trim()}
             </span>
           );

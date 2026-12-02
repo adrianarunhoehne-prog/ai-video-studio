@@ -20,6 +20,8 @@ bash scripts/still.sh <CompositionId> <frame>      # Einzelbild-Check (schnell)
 - Manuell: GitHub → Actions → "Render video" → Run workflow.
 - Ausgabe: Release **renders** (direkte MP4-Links) + Artefakt-ZIP (30 Tage) + QC-Bericht in der Run-Zusammenfassung.
 - Dort laufen auch Piper-TTS und Whisper (Hugging Face erreichbar).
+- Ergebnis prüfen ohne Actions-API (über Proxy gesperrt): `gh api repos/<owner>/<repo>/commits/<sha>/check-runs` (Status) und `gh api repos/<owner>/<repo>/releases/tags/renders` (Assets); MP4 + `<name>.pipeline.txt` per `curl -L https://github.com/<owner>/<repo>/releases/download/renders/<datei>` laden.
+- Achtung: Der erste Push eines neuen Branches löst den `paths`-Trigger nicht aus.
 
 ## Exportvorgaben
 1080×1920 · 9:16 · 30 fps · H.264 High · yuv420p · AAC 48 kHz · −14 LUFS · faststart. Andere Formate (16:9 YouTube) nur über neue Composition mit eigenem FORMAT.

@@ -105,9 +105,11 @@ jobs:
             O=$(jq -r ".[$i].output // empty" /tmp/jobs.json)
             [ -z "$O" ] && O="${C}-$(date +%Y%m%d-%H%M)"
             EXTRA=()
+            export PIPELINE_REPORT="renders/$O.pipeline.txt"
+            { echo "job: $C  props: ${P:-none}  run: ${{ github.run_id }}  commit: ${{ github.sha }}"; echo "date: $(date -u +%FT%TZ)"; } > "$PIPELINE_REPORT"
             if [ -n "$P" ]; then bash scripts/prepare-audio.sh "$P"; EXTRA=(--props="$P"); fi
             bash scripts/render.sh "$C" "renders/$O.mp4" "${EXTRA[@]}"
-            bash scripts/qc.sh "renders/$O.mp4"
+            bash scripts/qc.sh "renders/$O.mp4" | tee -a "$PIPELINE_REPORT"
           done
           ls -la renders
 
@@ -117,6 +119,7 @@ jobs:
           name: renders-${{ github.run_number }}
           path: |
             renders/*.mp4
+            renders/*.pipeline.txt
             quality-control/reports/*.txt
             public/captions/*.srt
           retention-days: 30
@@ -126,12 +129,12 @@ jobs:
         run: |
           gh release view renders >/dev/null 2>&1 || \
             gh release create renders --title "Renders" --notes "Fertige Videos. Auf dem iPhone: Datei antippen → abspielen → Teilen → Video sichern." --prerelease
-          gh release upload renders renders/*.mp4 --clobber
+          gh release upload renders renders/*.mp4 renders/*.pipeline.txt --clobber
           {
             echo "## Fertige Videos"
             for f in renders/*.mp4; do
               b=$(basename "$f")
               echo "- [$b](https://github.com/${{ github.repository }}/releases/download/renders/$b)"
             done
-            echo; echo "### QC"; echo '```'; cat quality-control/reports/*.txt; echo '```'
+            echo; echo "### Pipeline + QC"; echo '```'; cat renders/*.pipeline.txt; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

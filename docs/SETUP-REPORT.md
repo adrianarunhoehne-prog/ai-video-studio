@@ -12,7 +12,7 @@ Eigene Umgebung **`ai-video-studio`** (persönlich): Hugging-Face-Hosts erlaubt,
 |---|---|---|
 | registry.npmjs.org, pypi.org, Ubuntu-apt | ✅ | Pakete installierbar |
 | api.github.com (REST) | ✅ | Releases lesbar |
-| github.com (git push) | ❌ 403 | Claude GitHub App fehlt → Nutzer muss sie installieren |
+| github.com (git push) | ✅ seit Installation der Claude GitHub App (vorher 403) | Commits landen dauerhaft auf GitHub |
 | GitHub-Actions-API über Proxy | ❌ | Runs nicht von hier steuerbar/prüfbar |
 | huggingface.co (+ CDN-Hosts) | ✅ seit Umgebung `ai-video-studio` | Whisper/Piper laufen auch in Claude-Sitzungen |
 | remotion.media | ❌ | vorinstalliertes Chromium nutzen (render.sh macht das) |
@@ -29,5 +29,9 @@ Eigene Umgebung **`ai-video-studio`** (persönlich): Hugging-Face-Hosts erlaubt,
 | Piper-TTS (natürliche Stimme de_DE-thorsten-high) | ✅ 6,4 s Sprache in <8 s erzeugt |
 | Whisper small (Wort-Zeitstempel) | ✅ 4,5 s; roh mit Fehlern bei Anglizismen → behoben durch `--script`-Abgleich und `--vocab` |
 | A/V-Test mit Piper + Whisper | ✅ QC PASS, −14,3 LUFS, Untertitel visuell geprüft |
-| GitHub Actions render.yml | ⚠️ ungetestet, bis Push möglich ist |
-| Download aus Release / Gameplay-Download | ⚠️ ungetestet, bis Push + erster Upload erfolgt |
+| Push aller Commits | ✅ 91/91 Dateien, identischer Commit-SHA auf GitHub |
+| GitHub Actions `guard.yml` | ✅ success |
+| GitHub Actions `render.yml` (Queue-Trigger) | ✅ success in 4:50 min: TestCinematic + AvTest (Piper-VO + Whisper-Captions in der Cloud) |
+| Download aus Release `renders` (öffentlicher Direktlink) | ✅ HTTP 200, beide MP4s QC PASS, Untertitel visuell geprüft |
+| Frische Sitzung (Klon von GitHub → setup.sh → typecheck → Render) | ✅ Setup 13 s, QC PASS |
+| Gameplay-Download aus Release `gameplay` | ⚠️ ungetestet bis zum ersten echten Upload |
