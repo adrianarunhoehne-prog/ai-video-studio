@@ -12,5 +12,5 @@ if [[ ! -f "public/$VO" ]]; then
   $PY tools/tts.py "$SCRIPT" "$BASE" --engine "${TTS_ENGINE:-piper}" || { echo "Piper failed → espeak fallback"; $PY tools/tts.py "$SCRIPT" "$BASE" --engine espeak; }
 fi
 if [[ -n "$CAP" ]]; then
-  $PY tools/transcribe.py "public/$VO" "public/$CAP" --lang "${LANG_CODE:-de}" || { echo "Whisper failed → script timing captions"; $PY tools/script_captions.py "$BASE.segments.json" "public/$CAP"; }
+  $PY tools/transcribe.py "public/$VO" "public/$CAP" --lang "${LANG_CODE:-de}" --script "$SCRIPT" || { echo "Whisper failed → script timing captions"; $PY tools/script_captions.py "$BASE.segments.json" "public/$CAP"; }
 fi

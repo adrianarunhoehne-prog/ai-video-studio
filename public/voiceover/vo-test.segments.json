@@ -1,17 +1,17 @@
 {
- "engine": "espeak",
+ "engine": "piper",
  "voice": "de_DE-thorsten-high",
- "durationMs": 7089,
+ "durationMs": 6382,
  "segments": [
   {
    "text": "Das ist der Audio-Test des AI Video Studios.",
    "startMs": 0,
-   "endMs": 3119
+   "endMs": 2577
   },
   {
    "text": "Voiceover, Sounddesign und Untertitel laufen synchron.",
-   "startMs": 3239,
-   "endMs": 6969
+   "startMs": 2697,
+   "endMs": 6262
   }
  ]
 }

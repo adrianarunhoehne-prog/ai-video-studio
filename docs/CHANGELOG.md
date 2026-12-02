@@ -11,3 +11,5 @@
 - Getestet (lokal gerendert + QC PASS): TestCinematic (5 s), AvTest (7,5 s, VO+SFX+Captions), Gameplay-Stills mit simuliertem PS5-HEVC-60fps-Clip.
 - Fixes während des Tests: Pixelformat yuvj420p → yuv420p (`--color-space=bt709`), Untertitel-Wortabstände, Chromium-Pfad, Rendering mit allen Kernen.
 - Visuelle QC des Piloten fand + behob: abgeschnittene Umlaute in KineticTitle (Ä-Punkte), Jahreszahl mit Tausenderpunkt (Option `grouping`, Jahre automatisch ohne), zu greller LightSweep.
+- Eigene Cloud-Umgebung `ai-video-studio` (HF-Zugang + Auto-Setup). Piper-TTS und Whisper lokal getestet.
+- transcribe.py: FFmpeg-Dekodierung (PyAV-19-Inkompatibilität), `--script`-Abgleich, `--vocab`, Bindestrich-Zusammenführung.

@@ -2,99 +2,99 @@
  {
   "text": "Das",
   "startMs": 0,
-  "endMs": 299,
-  "timestampMs": 149,
-  "confidence": 1
+  "endMs": 180,
+  "timestampMs": 90,
+  "confidence": 0.796
  },
  {
   "text": " ist",
-  "startMs": 299,
-  "endMs": 597,
-  "timestampMs": 448,
-  "confidence": 1
+  "startMs": 180,
+  "endMs": 360,
+  "timestampMs": 270,
+  "confidence": 0.998
  },
  {
   "text": " der",
-  "startMs": 597,
-  "endMs": 896,
-  "timestampMs": 747,
-  "confidence": 1
+  "startMs": 360,
+  "endMs": 520,
+  "timestampMs": 440,
+  "confidence": 0.993
  },
  {
   "text": " Audio-Test",
-  "startMs": 896,
-  "endMs": 1593,
-  "timestampMs": 1244,
-  "confidence": 1
+  "startMs": 520,
+  "endMs": 1220,
+  "timestampMs": 870,
+  "confidence": 0.406
  },
  {
   "text": " des",
-  "startMs": 1593,
-  "endMs": 1891,
-  "timestampMs": 1742,
-  "confidence": 1
+  "startMs": 1220,
+  "endMs": 1380,
+  "timestampMs": 1300,
+  "confidence": 0.995
  },
  {
   "text": " AI",
-  "startMs": 1891,
-  "endMs": 2124,
-  "timestampMs": 2007,
-  "confidence": 1
+  "startMs": 1380,
+  "endMs": 1540,
+  "timestampMs": 1460,
+  "confidence": 0.548
  },
  {
   "text": " Video",
-  "startMs": 2124,
-  "endMs": 2555,
-  "timestampMs": 2339,
-  "confidence": 1
+  "startMs": 1540,
+  "endMs": 1860,
+  "timestampMs": 1700,
+  "confidence": 0.083
  },
  {
   "text": " Studios.",
-  "startMs": 2555,
-  "endMs": 3119,
-  "timestampMs": 2837,
-  "confidence": 1
+  "startMs": 1860,
+  "endMs": 2340,
+  "timestampMs": 2100,
+  "confidence": 0.663
  },
  {
   "text": " Voiceover,",
-  "startMs": 3239,
-  "endMs": 3938,
-  "timestampMs": 3589,
-  "confidence": 1
+  "startMs": 2680,
+  "endMs": 2980,
+  "timestampMs": 2830,
+  "confidence": 0.0
  },
  {
   "text": " Sounddesign",
-  "startMs": 3938,
-  "endMs": 4771,
-  "timestampMs": 4355,
-  "confidence": 1
+  "startMs": 3700,
+  "endMs": 4340,
+  "timestampMs": 4020,
+  "confidence": 0.845
  },
  {
   "text": " und",
-  "startMs": 4771,
-  "endMs": 5071,
-  "timestampMs": 4921,
-  "confidence": 1
+  "startMs": 4340,
+  "endMs": 4640,
+  "timestampMs": 4490,
+  "confidence": 0.95
  },
  {
   "text": " Untertitel",
-  "startMs": 5071,
-  "endMs": 5837,
-  "timestampMs": 5454,
-  "confidence": 1
+  "startMs": 4640,
+  "endMs": 5300,
+  "timestampMs": 4970,
+  "confidence": 0.892
  },
  {
   "text": " laufen",
-  "startMs": 5837,
-  "endMs": 6336,
-  "timestampMs": 6086,
-  "confidence": 1
+  "startMs": 5300,
+  "endMs": 5520,
+  "timestampMs": 5410,
+  "confidence": 0.904
  },
  {
   "text": " synchron.",
-  "startMs": 6336,
-  "endMs": 6969,
-  "timestampMs": 6653,
-  "confidence": 1
+  "startMs": 5520,
+  "endMs": 5880,
+  "timestampMs": 5700,
+  "confidence": 0.894
  }
 ]

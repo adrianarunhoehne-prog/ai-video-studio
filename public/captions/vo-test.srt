@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:01,220
+Das ist der Audio-Test
+
+2
+00:00:01,220 --> 00:00:02,340
+des AI Video Studios.
+
+3
+00:00:02,680 --> 00:00:05,300
+Voiceover, Sounddesign und Untertitel
+
+4
+00:00:05,300 --> 00:00:05,880
+laufen synchron.
+

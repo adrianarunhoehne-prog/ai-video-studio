@@ -50,10 +50,12 @@ auto-captions · rendering · quality-control
 
 ## Cloud-Sandbox: bekannte Einschränkungen (Stand 2026-12-02, getestet)
 - **Blockiert**: `remotion.media` (Remotion-Chrome-Download) → render.sh nutzt `/opt/pw-browsers/chromium_headless_shell-*/…/chrome-headless-shell`.
-- **Blockiert**: `huggingface.co` → Whisper-/Piper-Modelle nur in GitHub Actions. Lokal: espeak-ng + Skript-Timing-Captions.
+- Umgebung **`ai-video-studio`** erlaubt huggingface.co + CDN (us/eu.aws.cdn.hf.co, xethub) → Whisper & Piper laufen lokal. In der Default-Umgebung blockiert → espeak + Skript-Timing als Fallback (automatisch in prepare-audio.sh).
 - **Blockiert**: `github.com` Downloads/Clone fremder Repos; `api.github.com` (REST) geht; Actions-API über Proxy gesperrt (Runs nicht von hier steuerbar).
 - **Erreichbar**: npm, PyPI, Ubuntu-apt.
 - Git-Push erfordert installierte Claude GitHub App für das Repo.
+- Whisper: immer `--script <vo.txt>` (eigenes VO) bzw. `--vocab "Namen"` nutzen – roh verhört es Anglizismen ("Voiceover" → "Wojki Hova").
+- PyAV ≥16 bricht faster-whispers Decoder → transcribe.py dekodiert selbst per FFmpeg (nicht zurückbauen).
 - Kein GPU; 4 CPU-Kerne, ~15 GB RAM → ~20 s Renderzeit pro Videosekunde.
 
 ## Kreative Leitlinien (Kurzform)
