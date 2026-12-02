@@ -1,0 +1,41 @@
+# Dependencies & build
+node_modules/
+build/
+out/
+.remotion/
+*.log
+
+# Renders (delivered via GitHub Releases / Actions artifacts, never committed)
+renders/*
+!renders/README.md
+
+# Raw gameplay & large media (stored in GitHub Releases, downloaded at runtime)
+public/gameplay/*
+!public/gameplay/README.md
+*.mov
+*.MOV
+*.mkv
+*.m4v
+*.mp4
+*.MP4
+*.webm
+*.wav.tmp
+*.zip
+
+# Generated working files
+public/voiceover/*.wav
+public/voiceover/*.mp3
+public/captions/*.generated.json
+quality-control/reports/*
+!quality-control/reports/README.md
+.cache/
+tmp/
+
+# Secrets – NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json

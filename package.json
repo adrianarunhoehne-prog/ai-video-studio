@@ -1,0 +1,41 @@
+{
+  "name": "ai-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable AI video production system (Remotion + FFmpeg), cloud-first, 9:16 short-form.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "list": "remotion compositions src/index.ts",
+    "render": "bash scripts/render.sh",
+    "render:test": "bash scripts/render.sh TestCinematic",
+    "qc": "bash scripts/qc.sh",
+    "typecheck": "tsc --noEmit",
+    "check": "bash scripts/check-setup.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.6",
+    "@fontsource/anton": "5.2.6",
+    "@fontsource/jetbrains-mono": "5.2.6",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/captions": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/noise": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/shapes": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
